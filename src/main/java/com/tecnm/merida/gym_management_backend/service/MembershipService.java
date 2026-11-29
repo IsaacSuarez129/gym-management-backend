@@ -21,7 +21,8 @@ public class MembershipService {
     }
 
     public Optional<List<Membership>> getByMember(Integer memberId) {
-        return membershipRepository.findByMemberId(memberId);
+        return membershipRepository.findByMemberId(memberId)
+                .filter(memberships -> !memberships.isEmpty());
     }
 
     @Transactional
